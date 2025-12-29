@@ -1,0 +1,198 @@
+:root {
+  --tile-width: 55px;
+  --tile-height: 75px;
+  --board-bg: #1b5e20; /* 濃い緑 */
+}
+
+body {
+  margin: 0;
+  background-color: var(--board-bg);
+  color: white;
+  font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  /* 画面上部の固定バーに隠れないよう余白を作る */
+  padding-top: 70px;
+  overflow-x: hidden;
+}
+
+/* タイムとスコアを表示する固定バー */
+.status-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: calc(100vh - 70px);
+  padding-bottom: 30px;
+}
+
+/* 盤面の設定 */
+.board {
+  display: grid;
+  /* 19列×(牌の幅+隙間) で計算されるようにする */
+  grid-template-columns: repeat(19, var(--tile-width));
+  gap: 2px;
+  width: fit-content; /* 中身に合わせる */
+  margin: 0 auto; /* 真ん中に寄せる */
+}
+
+.tile.empty {
+  visibility: hidden; /* 消えている場所は見えなくする */
+  pointer-events: none;
+}
+
+/* 牌（タイル）の基本スタイル */
+.tile {
+  background-color: #ffffff;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  transition: transform 0.1s;
+}
+
+.tile:hover {
+  transform: scale(1.05);
+}
+
+/* 裏面画像の白い枠を消す */
+.tile img[src*="back.gif"] {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* 表面の牌画像 */
+.tile img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+}
+
+/* 選択中の牌を光らせる */
+.tile.selected {
+  outline: 4px solid #ffeb3b;
+  box-shadow: 0 0 15px #ffeb3b;
+  z-index: 10;
+}
+
+/* ヒントで光るアニメーション */
+@keyframes hint-flash {
+  0% {
+    outline: 4px solid #00ff00;
+    box-shadow: 0 0 10px #00ff00;
+  }
+  50% {
+    outline: 8px solid #00ff00;
+    box-shadow: 0 0 30px #00ff00;
+  }
+  100% {
+    outline: 4px solid #00ff00;
+    box-shadow: 0 0 10px #00ff00;
+  }
+}
+
+.tile.hint {
+  z-index: 20;
+  animation: hint-flash 0.5s infinite;
+}
+
+/* ハンバーガーメニュー */
+.menu-container {
+  position: fixed;
+  top: 5px;
+  right: 15px;
+  z-index: 1001;
+}
+
+.menu-button {
+  font-size: 35px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.menu-content {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  background: #333;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  color: white;
+  width: 220px;
+}
+
+/* ボタン各種 */
+.hint-btn {
+  margin-left: 30px;
+  padding: 8px 20px;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 8px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  font-weight: bold;
+  box-shadow: 0 4px #2e7d32;
+}
+
+.hint-btn:active {
+  box-shadow: none;
+  transform: translateY(4px);
+}
+
+.start-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  background-color: rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+}
+
+.hero-start-btn {
+  padding: 25px 70px;
+  font-size: 36px;
+  background-color: #ff9800;
+  color: white;
+  border: 4px solid white;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.retry-btn {
+  padding: 15px 40px;
+  font-size: 24px;
+  cursor: pointer;
+  background-color: #2196f3;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  margin-top: 20px;
+}
